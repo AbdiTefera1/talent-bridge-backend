@@ -1,0 +1,36 @@
+springdoc:
+  swagger-ui:
+    enabled: false          # disable UI in production
+  api-docs:
+    enabled: false          # or keep only for internal tools
+
+server:
+  port: 8980
+
+spring:
+  application:
+    name: internmatch
+  datasource:
+#    url: ${DB_URL}
+#    username: ${DB_USERNAME}
+#    password: ${DB_PASSWORD}
+    url: jdbc:postgresql://dpg-d6g6uc94tr6s73c0p7cg-a.oregon-postgres.render.com:5432/internmatch
+    username: abditef
+    password: wB9r9BZgay8m4AIRi4Y1LDOzrKOFoisY
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  logging:
+    level:
+      root: INFO
+
+  jwt:
+    secret: yourSuperLongSecretKeyHereAtLeast32Characters1234567890abcdef
+    expiration: 86400000   # 24 hours
+
